@@ -1,0 +1,6 @@
+__pycache__/
+*.key
+*.age
+*.sqlite
+*.tar.gz
+/tmp/

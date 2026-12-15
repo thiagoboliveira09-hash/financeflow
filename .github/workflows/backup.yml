@@ -1,0 +1,47 @@
+name: Backup FinanceFlow
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # 03h17 em Brasília (UTC-3), todo dia
+  workflow_dispatch:
+    inputs:
+      tipo:
+        description: "full | preventive | monthly"
+        default: "full"
+      entidades:
+        description: "Backup seletivo: entidades separadas por vírgula (vazio = todas)"
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependências
+        run: |
+          pip install -r engine/requirements.txt
+          sudo apt-get update -qq && sudo apt-get install -y -qq age
+      - name: Testes do motor
+        run: python -m unittest discover -s tests -v
+      - name: Backup
+        env:
+          BASE44_API_KEY: ${{ secrets.BASE44_API_KEY }}
+          AGE_RECIPIENT: ${{ secrets.AGE_RECIPIENT }}
+          S3_ENDPOINT: ${{ secrets.S3_ENDPOINT }}
+          S3_BUCKET: ${{ secrets.S3_BUCKET }}
+          S3_KEY_ID: ${{ secrets.S3_KEY_ID }}
+          S3_APP_KEY: ${{ secrets.S3_APP_KEY }}
+          BACKUP_TIPO: ${{ github.event.inputs.tipo || 'full' }}
+          ENTIDADES: ${{ github.event.inputs.entidades || '' }}
+        run: python engine/backup.py

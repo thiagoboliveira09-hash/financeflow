@@ -1,0 +1,15 @@
+{
+  "_nota": "Inventário versionado das entidades do FinanceFlow (base44/entities em 15/12/2026). Entidade nova no app: incluir aqui. As de 'fora_do_backup' guardam tokens/segredos e não são copiadas.",
+  "fora_do_backup": ["ApiCredential", "BtgConnection"],
+  "entidades": [
+    "AccountPayable", "AccountReceivable", "AuditLog", "BankAccount", "BankStatement", "CTeEmitido", "CTeRecebido",
+    "CanalVenda", "Category", "Client", "CollectionOrder", "Company", "ConsultaCadastroSefaz", "Cotacao",
+    "CreditCardInvoice", "DocumentoArquivado", "Expense", "FaturaRecebida", "FlexShipment", "FuelCard", "FuelSupply",
+    "GroupedPayment", "ImportedStatement", "Jornada", "Lead", "LeadAtividade", "MDFeEmitido", "MLAccount", "MLDraft",
+    "MLEditLog", "MLListing", "MLOrder", "MetaMensal", "MotoristaCadastro", "MovimentoSaldo", "NFDraft", "NFSeRecebida",
+    "NFeRecebida", "Ocorrencia", "OperacaoFinanceira", "PosVenda", "Product", "ProductStock", "ProductionOrder",
+    "RecebimentoBPO", "Return", "ServiceOrder", "StockLocation", "Supplier", "SyncState", "TabelaFrete", "Task",
+    "Transaction", "Vehicle", "VehicleInspection", "VehicleMaintenance", "VehiclePendency", "Vendedor",
+    "WhatsappHistorico"
+  ]
+}
